@@ -94,7 +94,14 @@ jobs:
             version=$(awk -F'[:@ ]' '/^FROM/ {print $3; exit}' "apps/${APP}/Dockerfile")
           fi
           echo "version=${version}" >> "$GITHUB_OUTPUT"
-          platforms=$(cat "apps/${APP}/platforms" 2>/dev/null || echo linux/amd64,linux/arm64)
+          platforms=linux/amd64,linux/arm64
+          if [ -e "apps/${APP}/platforms" ]; then
+            platforms=$({ grep -v '^[[:space:]]*$' "apps/${APP}/platforms" || true; } | tr -d ' \t' | paste -sd, -)
+            if [ -z "${platforms}" ]; then
+              echo "::error file=apps/${APP}/platforms::no platforms listed"
+              exit 1
+            fi
+          fi
           echo "platforms=${platforms}" >> "$GITHUB_OUTPUT"
 
       - name: Setup QEMU
