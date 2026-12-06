@@ -10,7 +10,7 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /opt/basalt
-ADD --keep-git-dir=false https://github.com/jesdga95/basalt.git#${BASALT_VERSION} /opt/basalt/
+ADD --keep-git-dir=true https://github.com/jesdga95/basalt.git#${BASALT_VERSION} /opt/basalt/
 
 RUN cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBASALT_MODELS="${BASALT_MODELS}" \
     && cmake --build build -j"$(nproc)" \
@@ -20,7 +20,7 @@ RUN cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBASALT_MODELS="${BASALT_MOD
 FROM nvidia/cuda:13.4.3-runtime-ubuntu24.04@sha256:f58bd7a0701fae3a2160f22e1d451b77b349bd9ef83dad76f5529aa413c149a8
 
 LABEL org.opencontainers.image.source=https://github.com/philmichel/containers
-LABEL org.opencontainers.image.description="basalt inference engine (Blackwell sm_120) built with the Qwen4 model only"
+LABEL org.opencontainers.image.description="basalt inference engine (Blackwell sm_120) built for the qwen4exp architecture (Qwen4-35B-A3B, Qwen3.8-Flash-Next)"
 LABEL org.opencontainers.image.licenses=MIT
 
 RUN apt-get update \
