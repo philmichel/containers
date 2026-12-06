@@ -30,7 +30,13 @@ only `SETUID`/`SETGID` capabilities. Tagged with the Alpine version; Renovate bu
 `FROM` and the monthly rebuild refreshes the apk packages.
 
 `apps/basalt` builds [jesdga95/basalt](https://github.com/jesdga95/basalt) (MIT, license in
-`apps/basalt/LICENSE`) with upstream's Dockerfile stages, but compiled for the Qwen4 model only
-(`BASALT_MODELS=qwen4exp`) and for amd64 only: the engine targets Blackwell sm_120. It is pinned
-to a `main` commit while the 0.7.1 fixes are unreleased, so the image tag is that commit.
-An app's `platforms` file replaces the default `linux/amd64,linux/arm64` build platforms.
+`apps/basalt/LICENSE`) with upstream's Dockerfile stages, but compiled only for the `qwen4exp` architecture
+(Qwen4-35B-A3B and Qwen3.8-Flash-Next packs) and for amd64 only: the engine targets Blackwell
+sm_120. It is pinned to a `main` commit while the 0.7.1 fixes are unreleased, so the image tag is
+that commit. It needs an NVIDIA GPU, a v2 config at `/data/basalt_config.json` (`/data` writable:
+`HOME` is there, with the server's cache and logs) and the `.basalt` pack under `/models`. Like
+upstream's image it binds `0.0.0.0` with no API key unless one is configured, so restrict access
+to the port (home-ops: a CiliumNetworkPolicy).
+
+An app's `platforms` file replaces the default `linux/amd64,linux/arm64` build platforms: one
+platform per line or a comma-separated list.
