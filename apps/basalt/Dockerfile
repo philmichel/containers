@@ -1,0 +1,47 @@
+# syntax=docker/dockerfile:1
+FROM nvidia/cuda:13.4.3-devel-ubuntu24.04@sha256:5626a7d0ecafe3e7c115a452f6b05f20f214f8509346196a7835b205dc5b7fd9 AS builder
+
+ARG BASALT_VERSION=c12e85b59740e08b3ef54173d49669e72ff1420a
+ARG BASALT_MODELS=qwen4exp
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        ca-certificates cmake git python3 python3-venv \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /opt/basalt
+ADD --keep-git-dir=false https://github.com/jesdga95/basalt.git#${BASALT_VERSION} /opt/basalt/
+
+RUN cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBASALT_MODELS="${BASALT_MODELS}" \
+    && cmake --build build -j"$(nproc)" \
+    && python3 -m venv .venv \
+    && .venv/bin/pip install --no-cache-dir -r requirements.txt
+
+FROM nvidia/cuda:13.4.3-runtime-ubuntu24.04@sha256:f58bd7a0701fae3a2160f22e1d451b77b349bd9ef83dad76f5529aa413c149a8
+
+LABEL org.opencontainers.image.source=https://github.com/philmichel/containers
+LABEL org.opencontainers.image.description="basalt inference engine (Blackwell sm_120) built with the Qwen4 model only"
+LABEL org.opencontainers.image.licenses=MIT
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        ca-certificates python3 \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /opt/basalt
+
+COPY --from=builder /opt/basalt/.venv /opt/basalt/.venv
+COPY --from=builder /opt/basalt/bin /opt/basalt/bin
+COPY --from=builder /opt/basalt/serve /opt/basalt/serve
+COPY --from=builder /opt/basalt/tools /opt/basalt/tools
+COPY --from=builder /opt/basalt/data /opt/basalt/data
+COPY --from=builder /opt/basalt/requirements.txt /opt/basalt/requirements.txt
+COPY --from=builder /opt/basalt/LICENSE /opt/basalt/THIRD_PARTY_LICENSES /opt/basalt/
+
+ENV HOME=/data \
+    PYTHONUNBUFFERED=1 \
+    PATH=/opt/basalt/bin:$PATH
+
+EXPOSE 8080
+
+ENTRYPOINT ["basalt", "serve", "--config", "/data/basalt_config.json", "--host", "0.0.0.0"]
