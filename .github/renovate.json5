@@ -6,11 +6,11 @@
   ],
   packageRules: [
     {
-      description: 'Hold CUDA base images to the minor basalt builds with; bump by hand when upstream does',
+      description: 'CUDA minors and majors wait for approval on the dashboard: approve when basalt raises its CUDA_TAG',
       matchDatasources: ['docker'],
       matchPackageNames: ['nvidia/cuda'],
       matchUpdateTypes: ['minor', 'major'],
-      enabled: false,
+      dependencyDashboardApproval: true,
     },
     {
       description: 'Look up CUDA patches separately, so a newer minor does not hide them',
