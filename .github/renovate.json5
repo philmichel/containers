@@ -6,6 +6,13 @@
   ],
   packageRules: [
     {
+      description: 'Hold CUDA base images to the minor basalt builds with; bump by hand when upstream does',
+      matchDatasources: ['docker'],
+      matchPackageNames: ['nvidia/cuda'],
+      matchUpdateTypes: ['minor', 'major'],
+      enabled: false,
+    },
+    {
       description: 'Auto-merge base image updates',
       matchDatasources: ['docker'],
       matchUpdateTypes: ['digest', 'patch', 'minor', 'major'],
