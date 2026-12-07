@@ -6,6 +6,19 @@
   ],
   packageRules: [
     {
+      description: 'CUDA minors and majors wait for approval on the dashboard: approve when basalt raises its CUDA_TAG',
+      matchDatasources: ['docker'],
+      matchPackageNames: ['nvidia/cuda'],
+      matchUpdateTypes: ['minor', 'major'],
+      dependencyDashboardApproval: true,
+    },
+    {
+      description: 'Look up CUDA patches separately, so a newer minor does not hide them',
+      matchDatasources: ['docker'],
+      matchPackageNames: ['nvidia/cuda'],
+      separateMinorPatch: true,
+    },
+    {
       description: 'Auto-merge base image updates',
       matchDatasources: ['docker'],
       matchUpdateTypes: ['digest', 'patch', 'minor', 'major'],
