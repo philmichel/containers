@@ -26,7 +26,7 @@ LABEL org.opencontainers.image.licenses=MIT
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
-        ca-certificates python3 \
+        ca-certificates libavcodec60 libavformat60 libavutil58 libswscale7 python3 \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /opt/basalt
