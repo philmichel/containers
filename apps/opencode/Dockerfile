@@ -55,17 +55,27 @@ git config gpg.format ssh
 git config user.signingkey "$PWD/signing"
 git config commit.gpgsign true
 printf 'test@example.invalid %s\n' "$(cat signing.pub)" > allowed
-printf 'pre-commit:\n  commands:\n    lint:\n      run: yamllint probe.yaml\n' > lefthook.yml
+printf 'root = true\n[*.yaml]\nquote_type = single\n' > .editorconfig
+cat > lefthook.yml <<'HOOK'
+pre-commit:
+  commands:
+    format:
+      glob: '*.yaml'
+      run: oxfmt {staged_files}
+      stage_fixed: true
+    lint:
+      run: yamllint probe.yaml
+HOOK
 lefthook install
 printf '%s\n' '---' 'key: 1' 'key: 2' > probe.yaml
 git add probe.yaml
 if git hook run pre-commit > lint.log 2>&1; then exit 1; fi
 grep -q 'key-duplicates' lint.log || { cat lint.log; exit 1; }
-printf '%s\n' '---' 'key: 1' > probe.yaml
+printf '%s\n' '---' 'wal_compression: "zstd"' > probe.yaml
 printf '# Test\n' > probe.md
-oxfmt --check probe.yaml probe.md
 markdownlint-cli2 probe.md
 git add probe.yaml probe.md
 git commit -qm 'test: check hooks and SSH signing'
+git show HEAD:probe.yaml | grep -Fx "wal_compression: 'zstd'"
 git -c gpg.ssh.allowedSignersFile="$PWD/allowed" verify-commit HEAD
 EOF
