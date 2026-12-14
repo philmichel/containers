@@ -12,10 +12,21 @@ Images live here only when upstream genuinely lacks something — prefer officia
 
 | Image                          | Upstream                      | Why                                     |
 | ------------------------------ | ----------------------------- | --------------------------------------- |
-| `ghcr.io/philmichel/opencode`  | `ghcr.io/anomalyco/opencode`  | + git, git-lfs, gh, bash, curl, jq, yq  |
+| `ghcr.io/philmichel/opencode`  | `ghcr.io/anomalyco/opencode`  | Git, SSH signing and pre-commit tools   |
 | `ghcr.io/philmichel/baikal`    | `sabre-io/Baikal` releases    | aalmenar/baikal-docker stopped updating |
 | `ghcr.io/philmichel/4kuhd-nfs` | `alpine` + `unfs3`, `rpcbind` | answers MOUNT v1 (OPPO UDP-203)         |
 | `ghcr.io/philmichel/basalt`    | `jesdga95/basalt` source      | upstream publishes no image             |
+
+`apps/opencode` now defaults to UID/GID `1000:1000` instead of root. Make sure that
+identity can write to `/data` and any mounted checkouts, including `.git`. The home-ops
+pod already runs as `1000:1000`. In derived images, use `USER root` for package
+installation and switch back to `USER 1000:1000` afterwards.
+
+The OpenCode image includes Git LFS, gh,
+OpenSSH, mise and the home-ops hook tools: Lefthook, oxfmt, yamllint, markdownlint-cli2,
+ShellCheck, actionlint and zizmor. Run `lefthook install` in the trusted checkout after
+cloning or upgrading an existing workspace. Configure signing separately at runtime;
+the image does not ship a signing key.
 
 `apps/baikal` continues [aalmenar/baikal-docker](https://github.com/aalmenar/baikal-docker)
 (itself a fork of [ckulka/baikal-docker](https://github.com/ckulka/baikal-docker), MIT —
