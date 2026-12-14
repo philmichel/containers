@@ -6,7 +6,7 @@
   ],
   packageRules: [
     {
-      description: 'CUDA minors and majors wait for approval on the dashboard: approve when basalt raises its CUDA_TAG',
+      description: 'CUDA minors and majors wait for approval on the dashboard: approve after confirming basalt builds (CUDA >= 13.0) and passes a GPU smoke test with the candidate runtime image on the deployed host driver',
       matchDatasources: ['docker'],
       matchPackageNames: ['nvidia/cuda'],
       matchUpdateTypes: ['minor', 'major'],
