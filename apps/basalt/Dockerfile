@@ -2,21 +2,20 @@
 FROM nvidia/cuda:13.5.1-devel-ubuntu24.04@sha256:eb219cfc50a7073426a21de46fdd8756394ca71ed115b6a33963536ceb199971 AS builder
 
 # renovate: datasource=github-releases depName=jesdga95/basalt
-ARG BASALT_VERSION=v0.7.3
+ARG BASALT_VERSION=v0.8.0
 ARG BASALT_MODELS=qwen4exp
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
-        ca-certificates cmake git python3 python3-venv \
+        ca-certificates cmake git python3 \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /opt/basalt
 ADD --keep-git-dir=true https://github.com/jesdga95/basalt.git#${BASALT_VERSION} /opt/basalt/
 
 RUN cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBASALT_MODELS="${BASALT_MODELS}" \
-    && cmake --build build -j"$(nproc)" \
-    && python3 -m venv .venv \
-    && .venv/bin/pip install --no-cache-dir -r requirements.txt
+    && UV_PYTHON=/usr/bin/python3 UV_PYTHON_PREFERENCE=only-system UV_PYTHON_DOWNLOADS=never \
+       cmake --build build -j"$(nproc)"
 
 FROM nvidia/cuda:13.5.1-runtime-ubuntu24.04@sha256:3cc4d3a61405857af7a8454514808b8b7b54ff5382a0aeab99eeabe1b2512b5e
 
@@ -36,7 +35,7 @@ COPY --from=builder /opt/basalt/bin /opt/basalt/bin
 COPY --from=builder /opt/basalt/serve /opt/basalt/serve
 COPY --from=builder /opt/basalt/tools /opt/basalt/tools
 COPY --from=builder /opt/basalt/data /opt/basalt/data
-COPY --from=builder /opt/basalt/requirements.txt /opt/basalt/requirements.txt
+COPY --from=builder /opt/basalt/pyproject.toml /opt/basalt/uv.lock /opt/basalt/
 COPY --from=builder /opt/basalt/LICENSE /opt/basalt/THIRD_PARTY_LICENSES /opt/basalt/
 
 ENV HOME=/data \
