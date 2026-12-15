@@ -7,7 +7,7 @@ ARG BASALT_MODELS=qwen4exp
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
-        ca-certificates cmake git python3 python3-venv \
+        ca-certificates cmake git python3 \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /opt/basalt
