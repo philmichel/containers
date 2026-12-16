@@ -24,7 +24,7 @@ RUN apk add --no-cache \
     yq
 
 # Alpine's mise is older than the minimum in home-ops/.mise/config.toml.
-COPY --from=ghcr.io/jdx/mise:2026.12.9@sha256:043011abd1cfdbcab5e657f625b3ec3867b694a0ebe15da9a140e80ab84b0f9c /usr/local/bin/mise /usr/local/bin/mise
+COPY --from=ghcr.io/jdx/mise:2026.12.10@sha256:0749d41c00102a3ae7030fd96789974dab72838b69d013541c651a77b38045ed /usr/local/bin/mise /usr/local/bin/mise
 
 # Provision the CLIs only. Install hooks in the checkout, not during npm ci.
 # Use the musl wheels instead of the Alpine 3.25 package for zizmor 1.27.0 (GHSA-f42p-wjw5-97qh).
