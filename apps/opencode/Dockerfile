@@ -1,4 +1,4 @@
-FROM ghcr.io/anomalyco/opencode:2.6.2@sha256:564b011a1b92dd5318f55ece50774137406a7e89472b862a3ac0e6e3a57ff5c1
+FROM ghcr.io/anomalyco/opencode:2.6.3@sha256:192916cd275e24d41b9391fdc8e92d5f7f0af8a335ab1ea82420832dda91729a
 
 LABEL org.opencontainers.image.source=https://github.com/philmichel/containers
 LABEL org.opencontainers.image.description="OpenCode with Git, SSH signing support and home-ops pre-commit tools"
