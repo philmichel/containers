@@ -3,7 +3,7 @@ FROM nvidia/cuda:13.5.1-devel-ubuntu24.04@sha256:eb219cfc50a7073426a21de46fdd875
 
 # renovate: datasource=github-releases depName=jesdga95/basalt
 ARG BASALT_VERSION=v0.10.0
-ARG BASALT_MODELS=qwen4exp
+ARG BASALT_MODELS="qwen4exp;museglimmer"
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
@@ -20,7 +20,7 @@ RUN cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBASALT_MODELS="${BASALT_MOD
 FROM nvidia/cuda:13.5.1-runtime-ubuntu24.04@sha256:3cc4d3a61405857af7a8454514808b8b7b54ff5382a0aeab99eeabe1b2512b5e
 
 LABEL org.opencontainers.image.source=https://github.com/philmichel/containers
-LABEL org.opencontainers.image.description="basalt inference engine (Blackwell sm_120) built for the qwen4exp architecture (Qwen4-35B-A3B, Qwen3.8-Flash-Next)"
+LABEL org.opencontainers.image.description="basalt inference engine (Blackwell sm_120) built for the qwen4exp and museglimmer architectures (Qwen4-35B-A3B, Qwen3.8-Flash-Next, Muse Glimmer 1.5)"
 LABEL org.opencontainers.image.licenses=MIT
 
 RUN apt-get update \
