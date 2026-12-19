@@ -2,7 +2,7 @@
 FROM nvidia/cuda:13.5.1-devel-ubuntu24.04@sha256:eb219cfc50a7073426a21de46fdd8756394ca71ed115b6a33963536ceb199971 AS builder
 
 # renovate: datasource=github-releases depName=jesdga95/basalt
-ARG BASALT_VERSION=v0.9.0
+ARG BASALT_VERSION=v0.10.0
 ARG BASALT_MODELS=qwen4exp
 
 RUN apt-get update \
