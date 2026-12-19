@@ -41,8 +41,8 @@ only `SETUID`/`SETGID` capabilities. Tagged with the Alpine version; Renovate bu
 `FROM` and the monthly rebuild refreshes the apk packages.
 
 `apps/basalt` packages [jesdga95/basalt](https://github.com/jesdga95/basalt) (MIT, license in
-`apps/basalt/LICENSE`) from upstream's linux-x64 release archive, which carries every architecture,
-so a release that adds a model needs no image change. The build checks the minisign signature on
+`apps/basalt/LICENSE`) from upstream's linux-x64 release archive, which carries every architecture in
+that release: a model a later release adds arrives with Renovate's version bump, with no Dockerfile edit. The build checks the minisign signature on
 `release.json` against upstream's pinned key and the archive against that manifest's sha256, then
 builds the server's `.venv` from upstream's `uv.lock`, the tree upstream's own Dockerfile produces.
 amd64 only: the engine targets Blackwell sm_120. The image tag is the basalt release, which Renovate bumps. It needs an NVIDIA GPU, a v2 config at `/data/basalt_config.json` (`/data` writable:
