@@ -2,7 +2,7 @@
 FROM nvidia/cuda:13.5.1-runtime-ubuntu24.04@sha256:3cc4d3a61405857af7a8454514808b8b7b54ff5382a0aeab99eeabe1b2512b5e AS fetch
 
 # renovate: datasource=github-releases depName=jesdga95/basalt
-ARG BASALT_VERSION=v0.10.0
+ARG BASALT_VERSION=v0.11.0
 # upstream's release-signing key, pinned in its docs/release-manifest.md
 ARG BASALT_MINISIGN_KEY=RWRhA2IaIZdjqpYwsI09d0kn79OedZqql6BE0BIpxuM49IRvLdET+a65
 
