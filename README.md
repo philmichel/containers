@@ -10,12 +10,13 @@ Images live here only when upstream genuinely lacks something — prefer officia
 
 ## Images
 
-| Image                          | Upstream                      | Why                                     |
-| ------------------------------ | ----------------------------- | --------------------------------------- |
-| `ghcr.io/philmichel/opencode`  | `ghcr.io/anomalyco/opencode`  | Git, SSH signing and pre-commit tools   |
-| `ghcr.io/philmichel/baikal`    | `sabre-io/Baikal` releases    | aalmenar/baikal-docker stopped updating |
-| `ghcr.io/philmichel/4kuhd-nfs` | `alpine` + `unfs3`, `rpcbind` | answers MOUNT v1 (OPPO UDP-203)         |
-| `ghcr.io/philmichel/basalt`    | `jesdga95/basalt` source      | upstream publishes no image             |
+| Image                           | Upstream                                 | Why                                     |
+| ------------------------------- | ---------------------------------------- | --------------------------------------- |
+| `ghcr.io/philmichel/opencode`   | `ghcr.io/anomalyco/opencode`             | Git, SSH signing and pre-commit tools   |
+| `ghcr.io/philmichel/baikal`     | `sabre-io/Baikal` releases               | aalmenar/baikal-docker stopped updating |
+| `ghcr.io/philmichel/4kuhd-nfs`  | `alpine` + `unfs3`, `rpcbind`            | answers MOUNT v1 (OPPO UDP-203)         |
+| `ghcr.io/philmichel/basalt`     | `jesdga95/basalt` source                 | upstream publishes no image             |
+| `ghcr.io/philmichel/excalidraw` | `excalidraw/excalidraw` `release` branch | upstream's image stopped updating       |
 
 `apps/opencode` now defaults to UID/GID `1000:1000` instead of root. Make sure that
 identity can write to `/data` and any mounted checkouts, including `.git`. The home-ops

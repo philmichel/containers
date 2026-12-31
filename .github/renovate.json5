@@ -4,6 +4,18 @@
     'github>philmichel/renovate-config',
     'customManagers:dockerfileVersions',
   ],
+  customManagers: [
+    {
+      customType: 'regex',
+      description: 'Track the head of an upstream branch',
+      managerFilePatterns: ['/(^|/)Dockerfile$/'],
+      matchStrings: [
+        '# renovate-branch: depName=(?<depName>\\S+) branch=(?<currentValue>\\S+)\\nARG \\w+_VERSION=(?<currentDigest>[a-f0-9]{40})',
+      ],
+      datasourceTemplate: 'git-refs',
+      packageNameTemplate: 'https://github.com/{{{depName}}}',
+    },
+  ],
   packageRules: [
     {
       description: 'CUDA minors and majors wait for approval on the dashboard: approve after confirming basalt builds (CUDA >= 13.0) and passes a GPU smoke test with the candidate runtime image on the deployed host driver',
@@ -39,6 +51,15 @@
     {
       description: 'Automerge shared GitHub Actions rules via PRs',
       matchManagers: ['github-actions'],
+      automergeType: 'pr',
+      platformAutomerge: false,
+      ignoreTests: false,
+    },
+    {
+      description: 'Update and auto-merge everything in the excalidraw image weekly',
+      matchFileNames: ['apps/excalidraw/**'],
+      schedule: ['before 6am on Sunday'],
+      automerge: true,
       automergeType: 'pr',
       platformAutomerge: false,
       ignoreTests: false,
