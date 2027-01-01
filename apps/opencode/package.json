@@ -8,7 +8,7 @@
   },
   "overrides": {
     "micromark-extension-math": {
-      "katex": "0.19.6"
+      "katex": "0.19.7"
     }
   }
 }
